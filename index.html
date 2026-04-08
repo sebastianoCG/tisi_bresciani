@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scuola dell'Infanzia Tisi-Bresciani — 80 Anni di Storia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bordeaux: #7D1A35;
+      --bordeaux-dark: #5A1125;
+      --bordeaux-light: #F5E8EC;
+      --yellow: #FFD600;
+      --cream: #FFFDF5;
+      --dark: #1E0A12;
+      --card-shadow: 0 8px 32px rgba(30,10,18,0.10);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Nunito', sans-serif; background: var(--cream); color: var(--dark); overflow-x: hidden; }
+
+    /* HERO */
+    .hero {
+      position: relative; min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 60px 24px 80px; overflow: hidden;
+      background: linear-gradient(170deg, #7D1A35 0%, #5A1125 40%, #1E0A12 100%);
+    }
+    .particle { position: absolute; border-radius: 50%; background: rgba(255,214,0,0.55); animation: twinkle 4s ease-in-out infinite; pointer-events: none; }
+    @keyframes twinkle { 0%,100%{opacity:.2;transform:scale(1)} 50%{opacity:.9;transform:scale(1.6)} }
+
+    .paint-stroke {
+      position: absolute; bottom: 37%; left: 50%; transform: translateX(-50%);
+      width: min(680px, 88vw); height: 105px;
+      background: var(--yellow); border-radius: 60% 60% 55% 55% / 40% 40% 60% 60%;
+      z-index: 0;
+    }
+
+    .hero-eyebrow {
+      position: relative; z-index: 2;
+      font-family: 'Baloo 2', sans-serif; font-size: clamp(0.72rem, 1.6vw, 0.88rem);
+      font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+      color: rgba(255,214,0,0.8); margin-bottom: 24px;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero-anni {
+      position: relative; z-index: 2;
+      font-family: 'Baloo 2', sans-serif;
+      font-size: clamp(5.5rem, 19vw, 14rem); font-weight: 800; line-height: 0.9;
+      color: var(--dark); animation: fadeUp 0.6s ease 0.06s both;
+    }
+    .hero-title-block { position: relative; z-index: 2; animation: fadeUp 0.6s ease 0.12s both; }
+    .hero-title-line1 {
+      font-family: 'Baloo 2', sans-serif; font-size: clamp(1.5rem, 4vw, 2.8rem);
+      font-weight: 800; color: var(--dark); line-height: 1.1;
+    }
+    .hero-subtitle {
+      font-family: 'Baloo 2', sans-serif; font-size: clamp(0.82rem, 1.8vw, 1.05rem);
+      font-weight: 600; color: #5A1125; letter-spacing: 0.04em; margin-top: 5px;
+    }
+    .hero-school { position: relative; z-index: 2; margin-top: 36px; animation: fadeUp 0.6s ease 0.2s both; }
+    .hero-school-name {
+      font-family: 'Baloo 2', sans-serif; font-size: clamp(0.95rem, 2.4vw, 1.35rem);
+      font-weight: 800; color: #fff; letter-spacing: 0.03em;
+    }
+    .hero-school-loc { font-size: 0.88rem; color: rgba(255,255,255,0.5); margin-top: 4px; }
+    .hero-years {
+      position: relative; z-index: 2; margin-top: 28px;
+      display: flex; align-items: center; gap: 14px;
+      animation: fadeUp 0.6s ease 0.26s both;
+    }
+    .year-pill {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18);
+      color: rgba(255,255,255,0.7); font-family: 'Baloo 2', sans-serif;
+      font-weight: 700; font-size: 1.1rem; padding: 8px 22px; border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+    .year-dash { color: rgba(255,214,0,0.65); font-size: 1.4rem; }
+    .scroll-hint {
+      position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+      font-size: 0.75rem; color: rgba(255,255,255,0.3);
+      display: flex; flex-direction: column; align-items: center; gap: 5px;
+      animation: bounce 2.5s ease-in-out infinite;
+    }
+    .scroll-hint::after { content: '↓'; font-size: 1.2rem; color: rgba(255,214,0,0.55); }
+    @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+
+    /* YELLOW BAND */
+    .intro-band { background: var(--yellow); padding: 18px 24px; text-align: center; }
+    .intro-band p {
+      font-family: 'Baloo 2', sans-serif; font-weight: 700;
+      font-size: clamp(0.88rem, 2.2vw, 1.1rem); color: var(--bordeaux-dark); letter-spacing: 0.02em;
+    }
+
+    /* SECTIONS */
+    section { padding: 80px 24px; }
+    .section-inner { max-width: 1080px; margin: 0 auto; }
+    .section-label {
+      font-family: 'Baloo 2', sans-serif; font-size: 0.76rem; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase; color: var(--bordeaux); margin-bottom: 8px;
+    }
+    .section-title {
+      font-family: 'Baloo 2', sans-serif; font-size: clamp(1.7rem, 3.5vw, 2.6rem);
+      font-weight: 800; color: var(--dark); margin-bottom: 14px;
+    }
+    .section-desc { font-size: 1rem; color: #6b4050; max-width: 560px; line-height: 1.7; margin-bottom: 44px; }
+
+    /* EVENT CARDS */
+    .eventi-grid { display: flex; flex-direction: column; gap: 18px; }
+    .evento-card {
+      background: #fff; border-radius: 22px; box-shadow: var(--card-shadow);
+      text-decoration: none; color: inherit;
+      display: grid; grid-template-columns: 150px 1fr auto;
+      align-items: center; overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .evento-card:hover { transform: translateX(8px); box-shadow: 0 16px 48px rgba(30,10,18,0.14); }
+
+    .card-date-col {
+      padding: 26px 18px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center; min-height: 116px;
+    }
+    .card-date-day { font-family: 'Baloo 2', sans-serif; font-size: 1.9rem; font-weight: 800; color: #fff; line-height: 1; }
+    .card-date-month { font-family: 'Baloo 2', sans-serif; font-size: 0.75rem; font-weight: 600; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; }
+    .card-date-year { font-size: 0.72rem; color: rgba(255,255,255,0.45); margin-top: 2px; }
+
+    .cc-bordeaux .card-date-col { background: var(--bordeaux); }
+    .cc-teal     .card-date-col { background: #2A9D8F; }
+    .cc-navy     .card-date-col { background: #264653; }
+    .cc-purple   .card-date-col { background: #6A4C93; }
+    .cc-rust     .card-date-col { background: #C25E3A; }
+
+    .card-body-col { padding: 22px 26px; border-left: 1px solid rgba(30,10,18,0.06); }
+    .card-tag { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #a07080; margin-bottom: 5px; }
+    .card-title { font-family: 'Baloo 2', sans-serif; font-size: 1.15rem; font-weight: 800; color: var(--dark); margin-bottom: 5px; }
+    .card-desc { font-size: 0.86rem; color: #7a5060; line-height: 1.5; }
+    .card-arrow-col { padding: 0 22px; font-size: 1.2rem; color: #d0b0b8; transition: transform 0.2s, color 0.2s; }
+    .evento-card:hover .card-arrow-col { transform: translateX(5px); color: var(--bordeaux); }
+
+    /* ABOUT */
+    .about-section { background: var(--bordeaux); }
+    .about-inner { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .about-text .section-label { color: var(--yellow); }
+    .about-text .section-title { color: #fff; }
+    .about-text .section-desc { color: rgba(255,255,255,0.62); margin-bottom: 0; }
+    .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .stat-box {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px; padding: 26px 18px; text-align: center;
+    }
+    .stat-num { font-family: 'Baloo 2', sans-serif; font-size: 2.8rem; font-weight: 800; color: var(--yellow); line-height: 1; }
+    .stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.48); margin-top: 8px; }
+
+    /* CONTATTI */
+    .contatti-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px,1fr)); gap: 14px; }
+    .contatto-box {
+      background: #fff; border-radius: 18px; padding: 24px; box-shadow: var(--card-shadow);
+      display: flex; gap: 14px; align-items: flex-start;
+    }
+    .contatto-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0; background: var(--bordeaux-light); }
+    .contatto-info strong { display: block; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 0.92rem; margin-bottom: 4px; }
+    .contatto-info span { font-size: 0.86rem; color: #7a5060; line-height: 1.5; }
+
+    footer { background: var(--dark); color: rgba(255,255,255,0.32); text-align: center; padding: 32px 24px; font-size: 0.82rem; }
+    footer strong { color: rgba(255,255,255,0.62); }
+
+    @media (max-width: 600px) {
+      .evento-card { grid-template-columns: 96px 1fr auto; }
+      .card-date-col { padding: 18px 10px; min-height: 100px; }
+      .card-date-day { font-size: 1.4rem; }
+      .card-body-col { padding: 16px 14px; }
+      .about-inner { grid-template-columns: 1fr; gap: 40px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <div class="particle" style="width:4px;height:4px;top:10%;left:13%;animation-delay:0s"></div>
+    <div class="particle" style="width:3px;height:3px;top:20%;left:80%;animation-delay:1.2s"></div>
+    <div class="particle" style="width:5px;height:5px;top:68%;left:90%;animation-delay:2.1s"></div>
+    <div class="particle" style="width:3px;height:3px;top:80%;left:16%;animation-delay:1.7s"></div>
+    <div class="particle" style="width:4px;height:4px;top:42%;left:5%;animation-delay:3s"></div>
+    <div class="particle" style="width:3px;height:3px;top:52%;left:94%;animation-delay:0.6s"></div>
+
+    <p class="hero-eyebrow">✦ Grande Festa del Nostro Asilo ✦</p>
+    <div class="paint-stroke"></div>
+    <div class="hero-anni">80</div>
+    <div class="hero-title-block">
+      <div class="hero-title-line1">ANNI DI STORIA</div>
+      <div class="hero-subtitle">80 anni di sorrisi, crescita e meraviglia</div>
+    </div>
+    <div class="hero-school">
+      <div class="hero-school-name">Scuola dell'Infanzia Tisi-Bresciani</div>
+      <div class="hero-school-loc">Esenta · Lonato del Garda</div>
+    </div>
+    <div class="hero-years">
+      <div class="year-pill">1946</div>
+      <div class="year-dash">—</div>
+      <div class="year-pill">2026</div>
+    </div>
+    <div class="scroll-hint">Scopri gli eventi</div>
+  </div>
+
+  <div class="intro-band">
+    <p>🎉 Un anno intero di festeggiamenti per celebrare 80 anni di storia, comunità e bambini felici!</p>
+  </div>
+
+  <section>
+    <div class="section-inner">
+      <p class="section-label">🗓 Calendario festeggiamenti 2026</p>
+      <h2 class="section-title">Cinque eventi speciali</h2>
+      <p class="section-desc">Un programma ricco e variegato per festeggiare insieme questo traguardo straordinario. Vi aspettiamo a tutti gli appuntamenti!</p>
+
+      <div class="eventi-grid">
+
+        <a href="eventi/mostra-fotografica.html" class="evento-card cc-bordeaux">
+          <div class="card-date-col">
+            <div class="card-date-day">9–10</div>
+            <div class="card-date-month">Maggio</div>
+            <div class="card-date-year">2026</div>
+          </div>
+          <div class="card-body-col">
+            <div class="card-tag">📷 Esposizione</div>
+            <div class="card-title">Mostra Fotografica "80 Anni di Ricordi"</div>
+            <div class="card-desc">Dal 1946 ad oggi — un viaggio nel tempo attraverso le fotografie della nostra scuola.</div>
+          </div>
+          <div class="card-arrow-col">→</div>
+        </a>
+
+        <a href="eventi/spiedo-asporto.html" class="evento-card cc-teal">
+          <div class="card-date-col">
+            <div class="card-date-day">28</div>
+            <div class="card-date-month">Giugno</div>
+            <div class="card-date-year">2026</div>
+          </div>
+          <div class="card-body-col">
+            <div class="card-tag">🍖 Gastronomia</div>
+            <div class="card-title">Spiedo da Asporto</div>
+            <div class="card-desc">Delizioso pranzo su ordinazione — un classico irresistibile per tutta la famiglia.</div>
+          </div>
+          <div class="card-arrow-col">→</div>
+        </a>
+
+        <a href="eventi/cinema-aperto.html" class="evento-card cc-navy">
+          <div class="card-date-col">
+            <div class="card-date-day">25</div>
+            <div class="card-date-month">Luglio</div>
+            <div class="card-date-year">2026</div>
+          </div>
+          <div class="card-body-col">
+            <div class="card-tag">🎬 Spettacolo</div>
+            <div class="card-title">Cinema all'Aperto</div>
+            <div class="card-desc">Spettacolo sotto le stelle — una serata magica all'aria aperta per grandi e piccini.</div>
+          </div>
+          <div class="card-arrow-col">→</div>
+        </a>
+
+        <a href="eventi/concerto-coro.html" class="evento-card cc-purple">
+          <div class="card-date-col">
+            <div class="card-date-day">26</div>
+            <div class="card-date-month">Settembre</div>
+            <div class="card-date-year">2026</div>
+          </div>
+          <div class="card-body-col">
+            <div class="card-tag">🎵 Musica</div>
+            <div class="card-title">Concerto "Coro Voci Libere"</div>
+            <div class="card-desc">Uno spettacolo musicale emozionante con il coro che da anni anima la nostra comunità.</div>
+          </div>
+          <div class="card-arrow-col">→</div>
+        </a>
+
+        <a href="eventi/compleanno.html" class="evento-card cc-rust">
+          <div class="card-date-col">
+            <div class="card-date-day">10</div>
+            <div class="card-date-month">Ottobre</div>
+            <div class="card-date-year">2026</div>
+          </div>
+          <div class="card-body-col">
+            <div class="card-tag">🎂 Gran Finale</div>
+            <div class="card-title">Festeggiamo il Compleanno!</div>
+            <div class="card-desc">Messa celebrativa e poi… tutti in trattoria! Il gran finale degli 80 anni.</div>
+          </div>
+          <div class="card-arrow-col">→</div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="about-section">
+    <div class="about-inner">
+      <div class="about-text">
+        <p class="section-label">🏫 La nostra storia</p>
+        <h2 class="section-title">Dal 1946 al cuore di Esenta</h2>
+        <p class="section-desc">La Scuola dell'Infanzia Tisi-Bresciani è un punto di riferimento per le famiglie di Esenta e Lonato del Garda da ottant'anni. Generazioni di bambini hanno mosso i loro primi passi tra le nostre aule, portando con sé ricordi indelebili di amicizia, gioco e crescita.</p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-box"><div class="stat-num">80</div><div class="stat-label">Anni di storia</div></div>
+        <div class="stat-box"><div class="stat-num">1946</div><div class="stat-label">Anno di fondazione</div></div>
+        <div class="stat-box"><div class="stat-num">∞</div><div class="stat-label">Sorrisi donati</div></div>
+        <div class="stat-box"><div class="stat-num">5</div><div class="stat-label">Eventi nel 2026</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-inner">
+      <p class="section-label">📬 Dove siamo</p>
+      <h2 class="section-title">Vieni a trovarci</h2>
+      <p class="section-desc">Per informazioni sugli eventi o sulla scuola, siamo a disposizione!</p>
+      <div class="contatti-grid">
+        <div class="contatto-box"><div class="contatto-icon">📍</div><div class="contatto-info"><strong>Sede</strong><span>Esenta, Lonato del Garda (BS)</span></div></div>
+        <div class="contatto-box"><div class="contatto-icon">🏫</div><div class="contatto-info"><strong>Nome</strong><span>Scuola dell'Infanzia Tisi-Bresciani</span></div></div>
+        <div class="contatto-box"><div class="contatto-icon">🎂</div><div class="contatto-info"><strong>Compleanno</strong><span>1946 – 2026 · 80 anni di storia</span></div></div>
+        <div class="contatto-box"><div class="contatto-icon">🎉</div><div class="contatto-info"><strong>Festeggiamenti</strong><span>Maggio – Ottobre 2026</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <strong>Scuola dell'Infanzia Tisi-Bresciani</strong> · Esenta, Lonato del Garda · © 2026<br>
+    <span style="margin-top:6px;display:block">Con affetto, per tutti i bambini che sono passati da qui dal 1946 ad oggi ❤️</span>
+  </footer>
+
+</body>
+</html>
